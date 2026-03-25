@@ -1,0 +1,46 @@
+/**
+ * @file        index.css
+ * @brief       Global CSS variables and base styles (dark theme).
+ *
+ * @author      Zeljko Susnjar
+ * @version     1.0.0
+ * @date        2026-03-01
+ *
+ * @copyright   Copyright (c) 2026 Zeljko Susnjar. All rights reserved.
+ * @license     MIT License
+ */
+
+:root {
+  --bg: #374151;
+  --bg-panel: #4b5563;
+  --border: #6b7280;
+  --text: #d1d5db;
+  --text-h: #f9fafb;
+  --accent: #6366f1;
+  --green: #10b981;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --blue: #3b82f6;
+  --purple: #8b5cf6;
+  --mono: "SF Mono", "Cascadia Code", "Fira Code", ui-monospace, monospace;
+  --sans: system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

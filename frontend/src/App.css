@@ -1,0 +1,844 @@
+/**
+ * @file        App.css
+ * @brief       Styles for the QKD Live dashboard — dark theme, controls,
+ *              reconciliation table, Bloch sphere layout, messaging section.
+ *
+ * @author      Zeljko Susnjar
+ * @version     1.0.0
+ * @date        2026-03-01
+ *
+ * @copyright   Copyright (c) 2026 Zeljko Susnjar. All rights reserved.
+ * @license     MIT License
+ */
+
+/* ---- Header ---- */
+.header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-h);
+  font-family: var(--mono);
+}
+.header h1 span {
+  color: var(--accent);
+}
+.header .subtitle {
+  font-size: 13px;
+  color: var(--text);
+  opacity: 0.6;
+}
+
+/* ---- Controls ---- */
+.controls {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  background: var(--bg-panel);
+}
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.control-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+.control-group input[type="range"] {
+  width: 120px;
+  accent-color: var(--accent);
+}
+.control-group .value {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-h);
+  min-width: 32px;
+  text-align: right;
+}
+.toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toggle {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  border: none;
+  background: var(--border);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+}
+.toggle.active {
+  background: var(--red);
+}
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s;
+}
+.toggle.active::after {
+  transform: translateX(18px);
+}
+.run-btn {
+  padding: 8px 24px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-left: auto;
+}
+.run-btn:hover {
+  opacity: 0.9;
+}
+.run-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- Bloch Sphere Section ---- */
+.bloch-section {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.bloch-container {
+  flex-shrink: 0;
+}
+.bloch-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+.bloch-qubit-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+.bloch-qubit-nav label {
+  font-weight: 600;
+  color: var(--text-h);
+  margin-right: 4px;
+}
+.bloch-qubit-idx {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--text-h);
+  min-width: 24px;
+  text-align: center;
+}
+.bloch-nav-btn {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-h);
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  transition: background 0.15s;
+}
+.bloch-nav-btn:hover:not(:disabled) {
+  background: var(--border);
+}
+.bloch-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.bloch-play-btn {
+  padding: 4px 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: opacity 0.15s;
+}
+.bloch-play-btn:hover {
+  opacity: 0.85;
+}
+.bloch-play-btn.active {
+  background: var(--red);
+}
+.bloch-step-nav {
+  display: flex;
+  gap: 6px;
+}
+.bloch-step-btn {
+  padding: 5px 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.bloch-step-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-h);
+}
+.bloch-step-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+/* Narrative text under sphere */
+.bloch-narrative {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: center;
+  padding: 6px 8px;
+  min-height: 20px;
+  max-width: 240px;
+  line-height: 1.4;
+  transition: color 0.3s;
+}
+
+/* Actor summary cards */
+.bloch-actors {
+  display: flex;
+  gap: 8px;
+}
+.bloch-actor-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  font-family: var(--mono);
+  font-size: 11px;
+  transition: all 0.2s;
+}
+.bloch-actor-card.active {
+  border-color: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.06);
+}
+.bloch-actor-card.alice.active {
+  border-color: rgba(99, 102, 241, 0.4);
+  background: rgba(99, 102, 241, 0.08);
+}
+.bloch-actor-card.eve.active {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.08);
+}
+.bloch-actor-card.eve.wrong-basis {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.bloch-actor-card.bob.active {
+  border-color: rgba(59, 130, 246, 0.4);
+  background: rgba(59, 130, 246, 0.08);
+}
+.bloch-actor-name {
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  opacity: 0.6;
+}
+.bloch-actor-card.alice .bloch-actor-name { color: var(--accent); opacity: 1; }
+.bloch-actor-card.eve .bloch-actor-name { color: var(--red); opacity: 1; }
+.bloch-actor-card.bob .bloch-actor-name { color: var(--blue); opacity: 1; }
+.bloch-actor-state {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+.wrong-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--red);
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* Eve disturbance indicator */
+.bloch-eve-indicator {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bloch-eve-indicator.disturbed {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: var(--red);
+}
+.bloch-eve-indicator.clean {
+  background: rgba(107, 114, 128, 0.1);
+  border: 1px solid rgba(107, 114, 128, 0.2);
+  color: var(--text);
+  opacity: 0.6;
+}
+.bloch-eve-indicator .indicator-icon {
+  font-size: 14px;
+}
+.bloch-eve-indicator .error-tag {
+  font-weight: 700;
+}
+
+/* Eve active section border */
+.bloch-section.bloch-eve-active {
+  border-left: 3px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Match result */
+.bloch-match-result {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 6px 0;
+  color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .bloch-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bloch-container {
+    text-align: center;
+  }
+  .bloch-actors {
+    flex-direction: column;
+  }
+}
+
+/* ---- Three-panel layout ---- */
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  flex: 1;
+  overflow: hidden;
+}
+@media (max-width: 1024px) {
+  .panels {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+}
+.panel {
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 16px;
+}
+.panel:last-child {
+  border-right: none;
+}
+.panel-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text);
+  opacity: 0.6;
+  margin-bottom: 12px;
+}
+
+/* ---- Qubit Channel (Left Panel) ---- */
+.qubit-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  animation: fadeSlideIn 0.3s ease-out both;
+}
+.qubit-row .idx {
+  width: 24px;
+  text-align: right;
+  color: var(--text);
+  opacity: 0.4;
+}
+.qubit-row .bit-cell {
+  width: 28px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.qubit-row .basis-cell {
+  width: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+.qubit-row .arrow {
+  color: var(--text);
+  opacity: 0.3;
+  margin: 0 2px;
+}
+.qubit-row .eve-section {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(239, 68, 68, 0.08);
+}
+.basis-z { color: var(--blue); }
+.basis-x { color: var(--purple); }
+.match { background: rgba(16, 185, 129, 0.12); color: var(--green); }
+.mismatch { background: rgba(107, 114, 128, 0.1); color: var(--text); opacity: 0.5; }
+.eve-wrong { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+
+.channel-legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-family: var(--mono);
+}
+.channel-legend span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.basis-legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text);
+  opacity: 0.6;
+  padding: 4px 8px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 4px;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ---- Reconciliation Table (Center Panel) ---- */
+.recon-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.recon-table th {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0.5;
+  padding: 4px 8px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg-panel);
+}
+.recon-table td {
+  padding: 4px 8px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.recon-table tr.sifted td {
+  background: rgba(16, 185, 129, 0.06);
+}
+.recon-table tr.error td {
+  background: rgba(239, 68, 68, 0.08);
+}
+.recon-table tr.selected td {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+.recon-table tr:hover td {
+  background: rgba(255,255,255,0.04);
+}
+.recon-table .check-mark { color: var(--green); }
+.recon-table .cross-mark { color: var(--red); }
+
+/* ---- Results (Right Panel) ---- */
+.results-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.qber-gauge {
+  text-align: center;
+}
+.gauge-ring {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 8px;
+}
+.gauge-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 10;
+}
+.gauge-fill {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease-out, stroke 0.5s;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+.gauge-text {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 700;
+  fill: var(--text-h);
+}
+.gauge-label {
+  font-size: 11px;
+  fill: var(--text);
+  opacity: 0.6;
+}
+.qber-gauge .threshold-label {
+  font-size: 11px;
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.verdict-banner {
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  animation: bannerPulse 0.5s ease-out;
+}
+.verdict-banner.secure {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--green);
+}
+.verdict-banner.detected {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--red);
+}
+@keyframes bannerPulse {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.stat-row .stat-label {
+  color: var(--text);
+  opacity: 0.7;
+}
+.stat-row .stat-value {
+  font-family: var(--mono);
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.key-display {
+  font-family: var(--mono);
+  font-size: 13px;
+  word-break: break-all;
+  padding: 8px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 4px;
+  color: var(--green);
+  line-height: 1.6;
+}
+
+/* ---- Key Status Banners ---- */
+.key-status-banner {
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 12px;
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.key-status-banner.accepted {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--green);
+}
+.key-status-banner.rejected {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--red);
+}
+
+/* ---- Empty state ---- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  opacity: 0.3;
+  gap: 8px;
+  font-size: 14px;
+}
+.empty-state .icon {
+  font-size: 32px;
+}
+
+/* ---- Messaging Section ---- */
+.messaging-section {
+  border-top: 1px solid var(--border);
+  padding: 20px 24px 32px;
+  background: var(--bg-panel);
+}
+.msg-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.msg-input-row label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+  white-space: nowrap;
+}
+.msg-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-family: var(--mono);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.msg-input:focus {
+  border-color: var(--accent);
+}
+.msg-input::placeholder {
+  color: var(--text);
+  opacity: 0.4;
+}
+
+.msg-exchange {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  animation: fadeSlideIn 0.3s ease-out;
+}
+
+.msg-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.msg-step-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  min-width: 60px;
+  text-align: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.alice-label {
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--accent);
+}
+.bob-label {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--blue);
+}
+.eve-label {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--red);
+}
+.msg-step-body {
+  flex: 1;
+  min-width: 0;
+}
+.msg-row {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+  font-size: 13px;
+  align-items: baseline;
+}
+.msg-field {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+  opacity: 0.6;
+  min-width: 70px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.msg-value {
+  font-family: var(--mono);
+  color: var(--text-h);
+}
+.msg-bits {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+  word-break: break-all;
+  line-height: 1.6;
+}
+.cipher-bits {
+  color: var(--yellow);
+}
+.eve-bits {
+  color: var(--red);
+}
+.msg-ok {
+  color: var(--green);
+  font-weight: 600;
+}
+.msg-corrupted {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.msg-arrow-down {
+  text-align: center;
+  color: var(--text);
+  opacity: 0.3;
+  font-size: 18px;
+  padding: 4px 0;
+}
+
+.eve-step {
+  border: 1px dashed rgba(239, 68, 68, 0.3);
+  border-radius: 6px;
+  padding: 8px;
+  background: rgba(239, 68, 68, 0.04);
+}
+
+.msg-compromised-banner {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 4px;
+  color: var(--red);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* ---- Eve Trace Grid ---- */
+.eve-trace-grid {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.eve-trace-header {
+  display: grid;
+  grid-template-columns: 30px 32px 32px 28px 28px 1fr;
+  gap: 2px;
+  padding: 4px 6px;
+  background: rgba(239, 68, 68, 0.08);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 9px;
+  color: var(--text);
+  opacity: 0.6;
+}
+.eve-trace-row {
+  display: grid;
+  grid-template-columns: 30px 32px 32px 28px 28px 1fr;
+  gap: 2px;
+  padding: 2px 6px;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+.eve-trace-row.eve-flipped {
+  background: rgba(239, 68, 68, 0.06);
+}
+.eve-th, .eve-td {
+  text-align: center;
+}
+.eve-trace-more {
+  padding: 4px 6px;
+  text-align: center;
+  opacity: 0.4;
+  font-size: 9px;
+}
